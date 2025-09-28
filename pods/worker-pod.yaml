@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker
+  labels:
+    app: worker
+spec:
+  containers:
+  - name: worker
+    image: dockersamples/examplevotingapp_worker
+
+# No service, so no port needed to be declared

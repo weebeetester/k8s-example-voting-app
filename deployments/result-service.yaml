@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: result
+  labels:
+    app: result
+spec:
+  type: NodePort #This is exposed externally
+  ports:
+  - name: result-service
+    port: 8081 #This can be actually anything
+    targetPort: 80 #This is where actual vote pod listens on
+    nodePort: 31001
+  selector:
+    app: result # That means if we get a request to this service, forward to any pod with this label

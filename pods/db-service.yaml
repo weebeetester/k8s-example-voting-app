@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  labels:
+    app: db
+spec:
+  type: ClusterIP #No need to expose externally. It is default so can even be removed
+  ports:
+  - name: db-service
+    port: 5432 #This can be actually anything
+    targetPort: 5432 #This is where actual postgres pod listens on
+  selector:
+    app: db # That means if we get a request to this service, forward to any pod with this label

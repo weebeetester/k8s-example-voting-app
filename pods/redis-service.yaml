@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  labels:
+    app: redis
+spec:
+  type: ClusterIP #No need to expose externally. It is default so can even be removed
+  ports:
+  - name: redis-service
+    port: 6379 #This can be actually anything
+    targetPort: 6379 #This is where actual redis pod listens on
+  selector:
+    app: redis # That means if we get a request to this service, forward to any pod with this label
